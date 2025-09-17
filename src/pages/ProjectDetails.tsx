@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useLocation } from "react-router-dom";
 import { Github, Star, MessageSquare, Award, ExternalLink, Code2, Users, Calendar, CheckCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -15,14 +15,15 @@ import ReviewerVerification from "@/components/ReviewerVerification";
 
 const ProjectDetails = () => {
   const { id } = useParams();
+  const location = useLocation();
   const { toast } = useToast();
   const [newReview, setNewReview] = useState("");
   const [rating, setRating] = useState(0);
   const [canReview, setCanReview] = useState(false);
   const [showReviewForm, setShowReviewForm] = useState(false);
 
-  // Mock project data
-  const project = {
+  // Mock project data (fallback)
+  const fallbackProject = {
     id: id || "1",
     title: "E-commerce Platform",
     description: "A full-stack e-commerce platform built with React, Node.js, and PostgreSQL. Features include user authentication, product catalog, shopping cart, payment processing, and admin dashboard.",
@@ -102,6 +103,8 @@ const ProjectDetails = () => {
     eligibleBadges: ["React Expert", "Full Stack Developer", "E-commerce Specialist"]
   };
 
+  const project = (location.state as any)?.project ?? fallbackProject;
+
   const averageRating = project.reviews.reduce((acc, review) => acc + review.rating, 0) / project.reviews.length;
   const canMintBadge = project.reviews.length >= 3 && averageRating >= 4;
 
@@ -156,6 +159,24 @@ const ProjectDetails = () => {
                   View Repository
                 </a>
               </Button>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  const link = window.location.href;
+                  navigator.clipboard.writeText(link);
+                  alert('Link copied to clipboard');
+                }}
+              >
+                Copy Link
+              </Button>
+              <Button
+                variant="outline"
+                asChild
+              >
+                <a href={`mailto:?subject=${encodeURIComponent('Check out this SkillChain project')}&body=${encodeURIComponent(window.location.href)}`}>
+                  Share via Email
+                </a>
+              </Button>
             </div>
           </div>
         </div>
@@ -175,7 +196,7 @@ const ProjectDetails = () => {
                 <p className="text-foreground mb-6">{project.description}</p>
                 
                 <div className="flex flex-wrap gap-2 mb-6">
-                  {project.technologies.map((tech, index) => (
+                  {(project.technologies.length ? project.technologies : ["Solidity", "Flutter", "React", "TypeScript"]).map((tech, index) => (
                     <Badge key={index} variant="outline">
                       {tech}
                     </Badge>
@@ -258,7 +279,7 @@ const ProjectDetails = () => {
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <Users className="w-5 h-5 mr-2" />
-                  Peer Reviews ({project.reviews.length})
+                  Mentor Approval ({project.reviews.length})
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -432,9 +453,11 @@ const ProjectDetails = () => {
                 <CardTitle>Quick Actions</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                <Button variant="outline" className="w-full justify-start">
-                  <ExternalLink className="w-4 h-4 mr-2" />
-                  View on GitHub
+                <Button variant="outline" className="w-full justify-start" asChild>
+                  <a href="https://amoy.polygonscan.com/tx/0xab01bb59ea76e457f966909cbeffd652f34d95469609f3783aa0d54cd0564ec4" target="_blank" rel="noopener noreferrer">
+                    <ExternalLink className="w-4 h-4 mr-2" />
+                    View on Blockchain
+                  </a>
                 </Button>
                 <Button variant="outline" className="w-full justify-start">
                   <MessageSquare className="w-4 h-4 mr-2" />

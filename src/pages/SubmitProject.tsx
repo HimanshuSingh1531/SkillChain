@@ -27,15 +27,49 @@ const SubmitProject = () => {
 
     // Simulate API call
     try {
-      await new Promise(resolve => setTimeout(resolve, 3000));
+      await new Promise(resolve => setTimeout(resolve, 2000));
+
+      // Build simulated project with hardcoded AI analysis
+      const project = {
+        id: `new-${Date.now()}`,
+        title: formData.title || "Untitled Project",
+        description: formData.description || "No description provided",
+        repoUrl: formData.repoUrl || "https://github.com/example/repo",
+        author: {
+          name: "Arjun Sharma",
+          username: "arjunsharma",
+          avatar: "https://api.dicebear.com/7.x/thumbs/svg?seed=arjun-sharma"
+        },
+        submittedAt: new Date().toISOString().slice(0, 10),
+        status: "Verified",
+        technologies: (formData.technologies || "").split(",").map(t => t.trim()).filter(Boolean),
+        aiSummary: {
+          overallScore: 88,
+          skills: [
+            { name: "React Development", level: "Advanced", confidence: 92 },
+            { name: "TypeScript", level: "Intermediate", confidence: 85 },
+            { name: "Backend Architecture", level: "Intermediate", confidence: 80 },
+            { name: "Testing", level: "Beginner", confidence: 60 },
+          ],
+          codeQuality: { structure: 85, documentation: 78, testing: 62, performance: 82 },
+          insights: [
+            "Clean component structure and good separation of concerns",
+            "Consistent TypeScript usage with helpful types",
+            "Add more unit tests to improve reliability",
+            "Consider caching and pagination for large datasets"
+          ]
+        },
+        reviews: [],
+        eligibleBadges: ["React Expert", "Full Stack Developer"]
+      };
       
       toast({
         title: "Project Submitted Successfully!",
-        description: "AI analysis is now processing your repository. You'll receive results shortly.",
+        description: "AI analysis generated. Redirecting to project details...",
       });
       
-      // Navigate to project details (simulated)
-      navigate(`/project/new-${Date.now()}`);
+      // Navigate to project details with simulated data
+      navigate(`/project/${project.id}`, { state: { project } });
     } catch (error) {
       toast({
         title: "Submission Failed",
@@ -51,12 +85,7 @@ const SubmitProject = () => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
-  const isValidGitHubUrl = (url: string) => {
-    const githubPattern = /^https:\/\/github\.com\/[\w-]+\/[\w-]+$/;
-    return githubPattern.test(url);
-  };
-
-  const isFormValid = formData.title && formData.repoUrl && formData.description && isValidGitHubUrl(formData.repoUrl);
+  const isFormValid = formData.title && formData.repoUrl && formData.description;
 
   return (
     <div className="min-h-screen flex w-full bg-background">
@@ -107,9 +136,7 @@ const SubmitProject = () => {
                       className="glass border-glass-border pl-10"
                     />
                   </div>
-                  {formData.repoUrl && !isValidGitHubUrl(formData.repoUrl) && (
-                    <p className="text-sm text-destructive">Please enter a valid GitHub repository URL</p>
-                  )}
+                  {/* Accept any URL for demo */}
                 </div>
 
                 {/* Description */}

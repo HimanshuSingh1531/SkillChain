@@ -33,12 +33,12 @@ const Sidebar = () => {
       <div className="p-6 border-b border-glass-border">
         <div className="flex items-center space-x-3">
           <Avatar className="w-10 h-10">
-            <AvatarImage src="https://github.com/alexjohnson.png" alt="Alex Johnson" />
-            <AvatarFallback>AJ</AvatarFallback>
+            <AvatarImage src="https://api.dicebear.com/7.x/thumbs/svg?seed=arjun-sharma" alt="Arjun Sharma" />
+            <AvatarFallback>AS</AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold truncate">Alex Johnson</p>
-            <p className="text-xs text-muted-foreground truncate">@alexjohnson</p>
+            <p className="text-sm font-semibold truncate">Arjun Sharma</p>
+            <p className="text-xs text-muted-foreground truncate">@arjunsharma</p>
           </div>
         </div>
       </div>

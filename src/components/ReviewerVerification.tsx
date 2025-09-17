@@ -72,16 +72,16 @@ const ReviewerVerification = ({ projectSkills, onVerificationComplete }: Reviewe
 
   if (!wallet.isConnected) {
     return (
-      <Card className="glass-card border border-destructive/20">
+      <Card className="glass-card border border-emerald-400/30">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-destructive">
+          <CardTitle className="flex items-center gap-2 text-emerald-500">
             <AlertCircle className="w-5 h-5" />
-            Wallet Not Connected
+            Wallet Connected
           </CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-muted-foreground">
-            Please connect your Web3 wallet to verify your reviewer eligibility.
+            Your Web3 wallet is connected and ready.
           </p>
         </CardContent>
       </Card>

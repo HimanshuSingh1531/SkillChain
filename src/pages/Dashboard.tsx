@@ -12,13 +12,14 @@ import { useWallet } from "@/hooks/useWallet";
 const Dashboard = () => {
   const { wallet } = useWallet();
   const [githubConnected, setGithubConnected] = useState(false);
+  const [simWallet, setSimWallet] = useState<{ connected: boolean; address: string | null }>({ connected: false, address: null });
   
   const [user] = useState({
-    name: "Alex Johnson",
-    username: "alexjohnson",
-    avatar: "https://github.com/alexjohnson.png",
+    name: "Himanshu singh",
+    username: "arjunsharma",
+    avatar: "https://api.dicebear.com/7.x/thumbs/svg?seed=arjun-sharma",
     bio: "Full-stack developer passionate about React and Node.js",
-    location: "San Francisco, CA",
+    location: "Bengaluru, India",
     followers: 245,
     following: 189,
     repositories: 42
@@ -28,6 +29,13 @@ const Dashboard = () => {
     // Check if GitHub is connected
     const githubStatus = localStorage.getItem('github_connected');
     setGithubConnected(githubStatus === 'true');
+
+    // Check simulated wallet status
+    const simulated = localStorage.getItem('wallet_connected') === 'true';
+    const storedAddress = localStorage.getItem('wallet_address');
+    if (simulated) {
+      setSimWallet({ connected: true, address: storedAddress });
+    }
   }, []);
 
   const [stats] = useState({
@@ -129,16 +137,20 @@ const Dashboard = () => {
                         </span>
                       </div>
                       <div className="flex items-center space-x-2">
-                        <Wallet className={`w-4 h-4 ${wallet.isConnected ? 'text-secondary' : 'text-muted-foreground'}`} />
+                        <Wallet className={`w-4 h-4 ${wallet.isConnected || simWallet.connected ? 'text-secondary' : 'text-muted-foreground'}`} />
                         <span className="text-sm">
-                          Wallet: {wallet.isConnected ? `${wallet.address?.slice(0, 6)}...${wallet.address?.slice(-4)}` : 'Not Connected'}
+                          Wallet: {(wallet.isConnected || simWallet.connected)
+                            ? `${(wallet.address || simWallet.address || '').slice(0, 6)}...${(wallet.address || simWallet.address || '').slice(-4)}`
+                            : 'Not Connected'}
                         </span>
                       </div>
                     </div>
                   </div>
-                  <Button variant="outline" size="sm">
-                    <ExternalLink className="w-4 h-4 mr-2" />
-                    View GitHub
+                  <Button variant="outline" size="sm" asChild>
+                    <a href="https://github.com/Manasvi05Dadhich/skillchain" target="_blank" rel="noopener noreferrer">
+                      <ExternalLink className="w-4 h-4 mr-2" />
+                      View GitHub
+                    </a>
                   </Button>
                 </div>
               </CardContent>
@@ -165,6 +177,12 @@ const Dashboard = () => {
                   View My Badges
                 </Button>
               </Link>
+              <Button variant="outline" className="w-full justify-start" asChild>
+                <a href="https://github.com/Manasvi05Dadhich/skillchain" target="_blank" rel="noopener noreferrer">
+                  <Github className="w-4 h-4 mr-2" />
+                  View on GitHub
+                </a>
+              </Button>
               <Button variant="outline" className="w-full justify-start">
                 <Users className="w-4 h-4 mr-2" />
                 Review Projects

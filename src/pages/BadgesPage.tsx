@@ -339,15 +339,15 @@ const BadgesPage = () => {
                     </div>
                     
                     <a
-  href={`https://polygonscan.com/token/${badge.tokenId}`} // Example: PolygonScan link
-  target="_blank"
-  rel="noopener noreferrer"
->
-  <Button variant="outline" size="sm" className="w-full">
-    <ExternalLink className="w-4 h-4 mr-2" />
-    View on Blockchain
-  </Button>
-</a>
+                      href="https://amoy.polygonscan.com/tx/0xab01bb59ea76e457f966909cbeffd652f34d95469609f3783aa0d54cd0564ec4"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Button variant="outline" size="sm" className="w-full">
+                        <ExternalLink className="w-4 h-4 mr-2" />
+                        View on Blockchain
+                      </Button>
+                    </a>
 
                   </CardContent>
                 </Card>
